@@ -1,0 +1,1233 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "CondoClaims",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/Claim/ValidatePolicy/{policyId}": {
+      "get": {
+        "tags": [
+          "Claim"
+        ],
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Claim/CreateClaim": {
+      "post": {
+        "tags": [
+          "Claim"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClaimRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClaimRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClaimRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Claim/AdjusterUpdate": {
+      "post": {
+        "tags": [
+          "Claim"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Claim/deleteClaim/{Id}": {
+      "get": {
+        "tags": [
+          "Claim"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Claim/getByClaimId/{Id}": {
+      "get": {
+        "tags": [
+          "Claim"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Claim/getAllclaims": {
+      "get": {
+        "tags": [
+          "Claim"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Claim/selectPlan/{Id}": {
+      "get": {
+        "tags": [
+          "Claim"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateClaimResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Media": {
+      "post": {
+        "tags": [
+          "Media"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "Img"
+                ],
+                "type": "object",
+                "properties": {
+                  "FileName": {
+                    "type": "string"
+                  },
+                  "Img": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "FileName": {
+                  "style": "form"
+                },
+                "Img": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Notification/GetYouNotification": {
+      "get": {
+        "tags": [
+          "Notification"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Notification/GetAllNotifications": {
+      "get": {
+        "tags": [
+          "Notification"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notification"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notification"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notification"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Notification/read/{Id}": {
+      "get": {
+        "tags": [
+          "Notification"
+        ],
+        "parameters": [
+          {
+            "name": "Id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notification"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notification"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notification"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/register": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/login": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/logout": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/User/GetClaims": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreateClaimResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/getCurrent": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserModel"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CondoFNOLModel": {
+        "required": [
+          "apartmentUnit",
+          "contactNumber",
+          "email",
+          "insuredName",
+          "isAdditionalLivingExpenseTaken",
+          "isPersonalBelongingsOrStructuralDamageTaken",
+          "isPersonalLiabilityTaken",
+          "lossLocationAddress",
+          "policyId",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "policyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "insuredName": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string",
+            "format": "email"
+          },
+          "contactNumber": {
+            "minLength": 1,
+            "type": "string",
+            "format": "tel"
+          },
+          "apartmentUnit": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "lossDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "lossLocationAddress": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "filingDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "uploadPhotos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "uploadDocuments": {
+            "type": "string",
+            "nullable": true
+          },
+          "witnessName": {
+            "type": "string",
+            "nullable": true
+          },
+          "witnessContact": {
+            "type": "string",
+            "format": "tel",
+            "nullable": true
+          },
+          "witnessAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "userClaimAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "damageExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "liabilityExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "lossExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "claimAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "claimStatus": {
+            "$ref": "#/components/schemas/StatusEnum"
+          },
+          "isSelected": {
+            "type": "boolean"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "isAdditionalLivingExpenseTaken": {
+            "type": "boolean"
+          },
+          "isPersonalBelongingsOrStructuralDamageTaken": {
+            "type": "boolean"
+          },
+          "isPersonalLiabilityTaken": {
+            "type": "boolean"
+          },
+          "isTemporaryHousingCovered": {
+            "type": "boolean"
+          },
+          "isMealsCovered": {
+            "type": "boolean"
+          },
+          "isTransportationCovered": {
+            "type": "boolean"
+          },
+          "isWallsCovered": {
+            "type": "boolean"
+          },
+          "isRoofCovered": {
+            "type": "boolean"
+          },
+          "isElectronicsCovered": {
+            "type": "boolean"
+          },
+          "isFurnitureCovered": {
+            "type": "boolean"
+          },
+          "isBodilyInjuryCovered": {
+            "type": "boolean"
+          },
+          "isPropertyDamageToOthersCovered": {
+            "type": "boolean"
+          },
+          "isLegalDefenseCostsCovered": {
+            "type": "boolean"
+          },
+          "notifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Notification"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateClaimRequestDto": {
+        "required": [
+          "contactNumber",
+          "insuredName",
+          "isAdditionalLivingExpenseTaken",
+          "isPersonalBelongingsOrStructuralDamageTaken",
+          "isPersonalLiabilityTaken",
+          "policyId",
+          "uploadPhotos"
+        ],
+        "type": "object",
+        "properties": {
+          "policyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "insuredName": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true
+          },
+          "contactNumber": {
+            "minLength": 1,
+            "type": "string",
+            "format": "tel"
+          },
+          "apartmentUnit": {
+            "type": "string",
+            "nullable": true
+          },
+          "expirationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filingDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "lossDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "lossLocationAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "claimStatus": {
+            "$ref": "#/components/schemas/StatusEnum"
+          },
+          "uploadPhotos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "uploadDocuments": {
+            "type": "string",
+            "nullable": true
+          },
+          "witnessName": {
+            "type": "string",
+            "nullable": true
+          },
+          "witnessContact": {
+            "type": "string",
+            "format": "tel",
+            "nullable": true
+          },
+          "witnessAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "userClaimAmount": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "damageExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "liabilityExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "lossExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "isAdditionalLivingExpenseTaken": {
+            "type": "boolean"
+          },
+          "isPersonalBelongingsOrStructuralDamageTaken": {
+            "type": "boolean"
+          },
+          "isPersonalLiabilityTaken": {
+            "type": "boolean"
+          },
+          "isTemporaryHousingCovered": {
+            "type": "boolean"
+          },
+          "isMealsCovered": {
+            "type": "boolean"
+          },
+          "isTransportationCovered": {
+            "type": "boolean"
+          },
+          "isWallsCovered": {
+            "type": "boolean"
+          },
+          "isRoofCovered": {
+            "type": "boolean"
+          },
+          "isElectronicsCovered": {
+            "type": "boolean"
+          },
+          "isFurnitureCovered": {
+            "type": "boolean"
+          },
+          "isBodilyInjuryCovered": {
+            "type": "boolean"
+          },
+          "isPropertyDamageToOthersCovered": {
+            "type": "boolean"
+          },
+          "isLegalDefenseCostsCovered": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateClaimResponseDto": {
+        "required": [
+          "deductible",
+          "expirationDate",
+          "isAdditionalLivingExpenseTaken",
+          "isPersonalBelongingsOrStructuralDamageTaken",
+          "isPersonalLiabilityTaken"
+        ],
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "policyId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filingDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expirationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "coverageLimit": {
+            "type": "number",
+            "format": "double"
+          },
+          "userClaimAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "damageExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "liabilityExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "lossExpense": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "leftDamageExpense": {
+            "type": "number",
+            "format": "double"
+          },
+          "leftLossExpense": {
+            "type": "number",
+            "format": "double"
+          },
+          "leftLiabilityExpense": {
+            "type": "number",
+            "format": "double"
+          },
+          "deductible": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "expenseReserve": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "claimAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "claimStatus": {
+            "$ref": "#/components/schemas/StatusEnum"
+          },
+          "insuredName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "witnessName": {
+            "type": "string",
+            "nullable": true
+          },
+          "isSelected": {
+            "type": "boolean"
+          },
+          "witnessContact": {
+            "type": "string",
+            "format": "tel",
+            "nullable": true
+          },
+          "witnessAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "apartmentUnit": {
+            "type": "string",
+            "nullable": true
+          },
+          "lossDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "lossLocationAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "uploadPhotos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "uploadDocuments": {
+            "type": "string",
+            "nullable": true
+          },
+          "isAdditionalLivingExpenseTaken": {
+            "type": "boolean"
+          },
+          "isPersonalBelongingsOrStructuralDamageTaken": {
+            "type": "boolean"
+          },
+          "isPersonalLiabilityTaken": {
+            "type": "boolean"
+          },
+          "isTemporaryHousingCovered": {
+            "type": "boolean"
+          },
+          "isMealsCovered": {
+            "type": "boolean"
+          },
+          "isTransportationCovered": {
+            "type": "boolean"
+          },
+          "isWallsCovered": {
+            "type": "boolean"
+          },
+          "isRoofCovered": {
+            "type": "boolean"
+          },
+          "isElectronicsCovered": {
+            "type": "boolean"
+          },
+          "isFurnitureCovered": {
+            "type": "boolean"
+          },
+          "isBodilyInjuryCovered": {
+            "type": "boolean"
+          },
+          "isPropertyDamageToOthersCovered": {
+            "type": "boolean"
+          },
+          "isLegalDefenseCostsCovered": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Notification": {
+        "type": "object",
+        "properties": {
+          "notificationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "claimId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "notificationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "forAdjuster": {
+            "type": "boolean"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RoleType": {
+        "enum": [
+          "User",
+          "Adjuster"
+        ],
+        "type": "string"
+      },
+      "StatusEnum": {
+        "enum": [
+          "Pending",
+          "Approved",
+          "Declined"
+        ],
+        "type": "string"
+      },
+      "UpdateDto": {
+        "required": [
+          "claimId",
+          "claimStatus"
+        ],
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "claimStatus": {
+            "$ref": "#/components/schemas/StatusEnum"
+          },
+          "claimAmount": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "key": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserModel": {
+        "required": [
+          "email",
+          "passwordHash",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "username": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "passwordHash": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "email": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "format": "email"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleType"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CondoFNOLModel"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
